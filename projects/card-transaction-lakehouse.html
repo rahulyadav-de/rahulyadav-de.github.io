@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time card-transaction lakehouse — Rahul Yadav</title>
+<meta name="description" content="Case study: replacing a 6-hour batch feed of card transactions with Kafka, Spark Structured Streaming and Delta Lake on Databricks — latency under 30 seconds, PCI-DSS compliant.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/card-transaction-lakehouse.html">
+<meta property="og:title" content="Real-time card-transaction lakehouse — case study">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <p class="eyebrow">Case study · Axis Bank · 2019–2020</p>
+  <h1>Real-time card-transaction lakehouse</h1>
+  <p class="lead">Card transactions arrived in a nightly batch, so the people who needed them saw yesterday's data. I replaced the batch feed with a streaming lakehouse that makes each transaction available in under 30 seconds — in a regulated bank, where a duplicated payment or an exposed card number is not an option.</p>
+
+  <div class="facts">
+    <div class="metric"><b>6 h → &lt;30 s</b><span>transaction latency</span></div>
+    <div class="metric"><b>Exactly once</b><span>in practice: restarts never double-count a payment</span></div>
+    <div class="metric"><b>PCI-DSS</b><span>card numbers hashed at ingestion</span></div>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 140" role="img" aria-labelledby="d1t">
+      <title id="d1t">Card transactions flow from the source systems through Kafka on AWS MSK into Spark Structured Streaming on Databricks, which writes Delta Lake tables used for reporting and analysis.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="35" width="150" height="70" rx="8"/><text x="85" y="65" text-anchor="middle">Card transactions</text><text class="sub" x="85" y="85" text-anchor="middle">source systems</text>
+      <path class="arrow" d="M160,70 H188"/>
+      <rect class="box" x="190" y="35" width="150" height="70" rx="8"/><text x="265" y="65" text-anchor="middle">Kafka</text><text class="sub" x="265" y="85" text-anchor="middle">AWS MSK · event log</text>
+      <path class="arrow" d="M340,70 H368"/>
+      <rect class="box hl" x="370" y="35" width="170" height="70" rx="8"/><text x="455" y="60" text-anchor="middle">Structured Streaming</text><text class="sub" x="455" y="78" text-anchor="middle">Databricks · PySpark</text><text class="sub" x="455" y="94" text-anchor="middle">watermark · dedupe · hash</text>
+      <path class="arrow" d="M540,70 H568"/>
+      <rect class="box" x="570" y="35" width="150" height="70" rx="8"/><text x="645" y="65" text-anchor="middle">Delta Lake</text><text class="sub" x="645" y="85" text-anchor="middle">idempotent MERGE</text>
+      <path class="arrow" d="M720,70 H748"/>
+      <rect class="box" x="750" y="35" width="140" height="70" rx="8"/><text x="820" y="65" text-anchor="middle">Reporting</text><text class="sub" x="820" y="85" text-anchor="middle">&amp; risk analysis</text>
+    </svg>
+  </div>
+  <p class="caption">From batch to stream: the same data, available seconds after the transaction instead of the next morning.</p>
+
+  <h2>The hard parts</h2>
+  <ul>
+    <li><b>Late and duplicate events.</b> Events can arrive late or twice. Watermarking bounds how long the stream waits for late data, and every write is an idempotent Delta <code>MERGE</code> on the transaction key — so a replay or restart updates rows instead of adding a second payment.</li>
+    <li><b>Recovery without double counting.</b> Streaming checkpoints plus idempotent writes mean a failed job can simply restart from where it stopped.</li>
+    <li><b>Card data protection.</b> Card numbers (PAN) are hashed with SHA-256 at ingestion and personal data is masked downstream, so analysts never touch raw card data — the PCI-DSS requirement is met by design, not by access requests.</li>
+  </ul>
+
+  <h2>What I'd do the same way today</h2>
+  <p>Hash and mask at the edge, make every write idempotent, and treat reconciliation against the source as part of the pipeline. Those choices are what let a bank trust a stream.</p>
+
+  <h2>What I'd add with today's tooling</h2>
+  <ul>
+    <li>Unity Catalog row filters and column masks instead of separate masked copies — one table, many audiences.</li>
+    <li>Liquid clustering on the transaction date and key, so <code>MERGE</code> only rewrites the files it must.</li>
+    <li>Declarative pipelines (Lakeflow) with built-in expectations for data-quality rules.</li>
+  </ul>
+
+  <p class="muted small" style="margin-top:32px">Stack: Kafka (AWS MSK) · Spark Structured Streaming · PySpark · Databricks · Delta Lake · Python · SQL</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav · Hannover</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>

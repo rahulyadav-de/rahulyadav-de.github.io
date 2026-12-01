@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A warehouse leadership can decide from — Rahul Yadav</title>
+<meta name="description" content="Case study: cloud data warehouse modernisation with dbt, Airflow, Redshift and BigQuery — 25+ sources, 800+ tested models, ~30% faster queries, 35% shorter reporting cycle, over 99% availability.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/reliable-warehouse.html">
+<meta property="og:title" content="A warehouse leadership can decide from — case study">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <p class="eyebrow">Case study · e-commerce data platform · 2022–today</p>
+  <h1>A warehouse leadership can decide from</h1>
+  <p class="lead">Several booking systems, a product catalogue, an ERP, marketing and contact-centre tools — each with its own idea of a "booking" and a "customer". My job is to turn that into one set of numbers that marketing, sales, finance and leadership agree on, ready every morning.</p>
+
+  <div class="facts">
+    <div class="metric"><b>&gt;99%</b><span>availability · all markets ready by 7 AM</span></div>
+    <div class="metric"><b>~30%</b><span>faster warehouse queries at lower cloud cost</span></div>
+    <div class="metric"><b>−35%</b><span>leadership reporting cycle time</span></div>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 140" role="img" aria-labelledby="d3t">
+      <title id="d3t">25 plus sources are ingested by Airflow into an S3 data lake, modelled with dbt in the warehouse through staging, intermediate and mart layers, and served to reporting and self-service users, with tests and reconciliation on every load.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="35" width="150" height="70" rx="8"/><text x="85" y="62" text-anchor="middle">25+ sources</text><text class="sub" x="85" y="80" text-anchor="middle">bookings · ERP · ads</text><text class="sub" x="85" y="95" text-anchor="middle">web · contact centre</text>
+      <path class="arrow" d="M160,70 H188"/>
+      <rect class="box" x="190" y="35" width="150" height="70" rx="8"/><text x="265" y="65" text-anchor="middle">Airflow</text><text class="sub" x="265" y="85" text-anchor="middle">idempotent ingestion</text>
+      <path class="arrow" d="M340,70 H368"/>
+      <rect class="box" x="370" y="35" width="150" height="70" rx="8"/><text x="445" y="65" text-anchor="middle">S3 data lake</text><text class="sub" x="445" y="85" text-anchor="middle">Parquet · Glue</text>
+      <path class="arrow" d="M520,70 H548"/>
+      <rect class="box hl" x="550" y="35" width="170" height="70" rx="8"/><text x="635" y="60" text-anchor="middle">dbt in the warehouse</text><text class="sub" x="635" y="78" text-anchor="middle">staging → intermediate → marts</text><text class="sub" x="635" y="94" text-anchor="middle">tests on every build</text>
+      <path class="arrow" d="M720,70 H748"/>
+      <rect class="box" x="750" y="35" width="140" height="70" rx="8"/><text x="820" y="65" text-anchor="middle">Reporting</text><text class="sub" x="820" y="85" text-anchor="middle">&amp; self-service</text>
+    </svg>
+  </div>
+  <p class="caption">Everything is code: pipelines, models, tests and infrastructure change only through pull requests with CI.</p>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><b>Modernisation.</b> Led the move from a legacy ETL tool to a code-defined platform on AWS (Airflow, S3, Redshift Serverless, dbt): 25+ sources and 800+ tested models, with a nightly build that runs about 5,400 data tests.</li>
+    <li><b>Validation before go-live.</b> Compared every KPI with the legacy outputs, market by market, and turned each agreed rule into a reconciliation test so it can never silently drift.</li>
+    <li><b>One booking, many systems.</b> Written column contracts so every booking system produces the same shape, quotes kept strictly separate from bookings, and currency conversion that fails loudly instead of guessing.</li>
+    <li><b>Faster and cheaper.</b> Rebuilt the warehouse layer — simpler logic, better partitioning — for ~30% faster queries and lower cloud cost.</li>
+    <li><b>Reporting leadership trusts.</b> Daily revenue reporting (MTD, YTD, YoY) as modelled, tested tables instead of manual assembly: reporting cycle −35%.</li>
+    <li><b>Quality that pages a person.</b> Row-count, schema and business-rule checks on every load, empty-load guards, source reconciliation and alerts routed to the owner.</li>
+    <li><b>Privacy by design.</b> Personal data separated at ingestion into restricted tables, role-based access from identity groups, and a GDPR erasure procedure designed into the model.</li>
+  </ul>
+
+  <h2>Lessons I'd pass on</h2>
+  <ul>
+    <li>An alert that has never fired is presumed broken — prove every alert chain with a synthetic failure.</li>
+    <li>A green CI run only proves what it actually built. Know what it skipped.</li>
+    <li>Choose batch unless the business truly needs seconds. Batch gives you simple re-runs, simple backfills and one predictable build.</li>
+  </ul>
+
+  <p class="muted small" style="margin-top:32px">Stack: Python · SQL · dbt · Airflow (MWAA) · Dagster · AWS S3, Glue, Redshift Serverless · BigQuery · GitHub Actions · OpenTofu · Tableau</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav · Hannover</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>

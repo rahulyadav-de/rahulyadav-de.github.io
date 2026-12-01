@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governed AI analytics on dbt + MCP — Rahul Yadav</title>
+<meta name="description" content="Open-source reference implementation (planned January 2027): governed metrics, a SQL guard and documentation gate, and an MCP server so people can ask a dbt warehouse questions in plain language.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/ai-governed-warehouse.html">
+<meta property="og:title" content="Governed AI analytics on dbt + MCP — open-source project">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../">Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <p class="eyebrow">Open-source · personal project · planned January 2027</p>
+  <h1>Governed AI analytics on dbt + MCP</h1>
+  <p class="lead">Letting an AI assistant query a warehouse is easy. Making sure it never publishes a wrong number is the real work. This project is a small, complete reference implementation of how I think that should be done — on synthetic travel-booking data anyone can run.</p>
+
+  <h2>Planned architecture</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 140" role="img" aria-labelledby="d4t">
+      <title id="d4t">Synthetic booking data is ingested by Airflow, modelled and tested in dbt, exposed as governed metrics with a verification scorecard, and served to an AI assistant through an MCP server with a SQL guard and documentation gate.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="35" width="150" height="70" rx="8"/><text x="85" y="62" text-anchor="middle">2 booking systems</text><text class="sub" x="85" y="80" text-anchor="middle">synthetic, different</text><text class="sub" x="85" y="95" text-anchor="middle">schemas + quotes</text>
+      <path class="arrow" d="M160,70 H188"/>
+      <rect class="box" x="190" y="35" width="150" height="70" rx="8"/><text x="265" y="65" text-anchor="middle">Airflow → Parquet</text><text class="sub" x="265" y="85" text-anchor="middle">zero-row guards</text>
+      <path class="arrow" d="M340,70 H368"/>
+      <rect class="box" x="370" y="35" width="150" height="70" rx="8"/><text x="445" y="60" text-anchor="middle">dbt models</text><text class="sub" x="445" y="78" text-anchor="middle">conformed union</text><text class="sub" x="445" y="94" text-anchor="middle">reconciliation tests</text>
+      <path class="arrow" d="M520,70 H548"/>
+      <rect class="box" x="550" y="35" width="160" height="70" rx="8"/><text x="630" y="60" text-anchor="middle">Governed metrics</text><text class="sub" x="630" y="78" text-anchor="middle">YAML + query builder</text><text class="sub" x="630" y="94" text-anchor="middle">daily scorecard</text>
+      <path class="arrow" d="M710,70 H738"/>
+      <rect class="box hl" x="740" y="35" width="150" height="70" rx="8"/><text x="815" y="60" text-anchor="middle">MCP server</text><text class="sub" x="815" y="78" text-anchor="middle">SQL guard · doc gate</text><text class="sub" x="815" y="94" text-anchor="middle">audit log</text>
+    </svg>
+  </div>
+
+  <h2>What it will show</h2>
+  <ul>
+    <li><b>Two sources, one truth.</b> Booking systems with different schemas unified through a written column contract; quotes kept apart from bookings; conservation tests prove nothing was lost or double-counted.</li>
+    <li><b>Metrics you can cite.</b> Each metric defined once in YAML, built by code (no string-glued SQL), checked against an independent reference query and marked citable only when verification is fresh.</li>
+    <li><b>AI with guardrails.</b> The assistant must read the documentation before it can query; every query is parsed and limited to a single read-only <code>SELECT</code>; every call is logged.</li>
+    <li><b>An exam for the AI.</b> A gold set of questions — including ones it must refuse — that runs in CI.</li>
+    <li><b>Engineering hygiene.</b> Slim CI for dbt on every pull request, tests for the guard itself, and a README that explains every design decision.</li>
+  </ul>
+
+  <p>Status: planned for January 2027. The repository will appear on <a href="https://github.com/rahulyadav-de">github.com/rahulyadav-de</a>.</p>
+
+  <p class="muted small" style="margin-top:32px">Planned stack: Python · Airflow · DuckDB/Parquet · dbt · sqlglot · FastMCP · GitHub Actions</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav · Hannover</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>
