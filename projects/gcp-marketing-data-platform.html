@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing data platform on Google Cloud — Rahul Yadav</title>
+<meta name="description" content="Case study: GA4, Google Ads, marketing and CRM data unified in BigQuery with GCP Workflows and Dataform, exported to an AWS Redshift warehouse and orchestrated end to end by Airflow.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/gcp-marketing-data-platform.html">
+<meta property="og:title" content="Marketing data platform on Google Cloud — case study">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="p-gcp">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="dot">RY</span>Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <div class="case-hero">
+  <p class="eyebrow">Case study · e-commerce · Google Cloud → AWS</p>
+  <h1>Marketing data platform on Google Cloud</h1>
+  <p class="lead">Marketing data lives where Google puts it — GA4 exports, Google Ads, campaign tools and the CRM — while finance and leadership report from an AWS warehouse. I manage the Google Cloud side and built the pipelines that unify it in BigQuery and deliver it into Redshift, so marketing numbers and booking numbers finally meet in one model.</p>
+  </div>
+
+  <div class="facts">
+    <div class="metric m1"><b>GA4 · Ads · CRM</b><span>marketing sources unified in BigQuery</span></div>
+    <div class="metric m3"><b>2 clouds</b><span>Google Cloud for marketing data, AWS for the warehouse</span></div>
+    <div class="metric m2"><b>1 orchestrator</b><span>Airflow runs the whole chain end to end</span></div>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 200" role="img" aria-labelledby="g1t">
+      <title id="g1t">GA4 exports, Google Ads and CRM or marketing data land in BigQuery. GCP Workflows and Dataform unify them into marketing models, which are exported to the AWS Redshift warehouse for reporting. Airflow orchestrates the full chain.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="14" width="150" height="38" rx="8"/><text x="85" y="38" text-anchor="middle">GA4 export</text>
+      <rect class="box" x="10" y="60" width="150" height="38" rx="8"/><text x="85" y="84" text-anchor="middle">Google Ads</text>
+      <rect class="box" x="10" y="106" width="150" height="38" rx="8"/><text x="85" y="130" text-anchor="middle">CRM &amp; marketing</text>
+      <path class="arrow" d="M160,33 C180,33 180,70 198,74"/><path class="arrow" d="M160,79 H198"/><path class="arrow" d="M160,125 C180,125 180,88 198,84"/>
+      <rect class="box" x="200" y="44" width="140" height="70" rx="8"/><text x="270" y="72" text-anchor="middle">BigQuery</text><text class="sub" x="270" y="92" text-anchor="middle">raw landing</text>
+      <path class="arrow" d="M340,79 H368"/>
+      <rect class="box hl" x="370" y="30" width="180" height="98" rx="8"/><text x="460" y="58" text-anchor="middle">Dataform models</text><text class="sub" x="460" y="78" text-anchor="middle">unified marketing schema</text><text class="sub" x="460" y="96" text-anchor="middle">run by GCP Workflows</text><text class="sub" x="460" y="114" text-anchor="middle">validation gates</text>
+      <path class="arrow" d="M550,79 H588"/>
+      <rect class="box" x="590" y="44" width="150" height="70" rx="8"/><text x="665" y="72" text-anchor="middle">AWS Redshift</text><text class="sub" x="665" y="92" text-anchor="middle">company warehouse</text>
+      <path class="arrow" d="M740,79 H768"/>
+      <rect class="box" x="770" y="44" width="120" height="70" rx="8"/><text x="830" y="72" text-anchor="middle">Reporting</text><text class="sub" x="830" y="92" text-anchor="middle">marketing · C-level</text>
+      <rect class="box" x="10" y="158" width="880" height="32" rx="8"/><text x="450" y="179" text-anchor="middle">Apache Airflow — orchestrates ingestion, Workflows runs, export and downstream loads</text>
+    </svg>
+  </div>
+  <p class="caption">Each cloud does what it is best at: Google's own exports stay in BigQuery; the business reports from one warehouse.</p>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><b>Unified marketing model.</b> GA4, Google Ads, campaign and CRM data brought onto shared, documented schema definitions in BigQuery with Dataform, so marketing, sales and lead data can be joined to follow the customer journey end to end.</li>
+    <li><b>Cross-cloud delivery.</b> Modelled marketing data exported from BigQuery into the AWS Redshift warehouse, where it joins bookings and finance data. Validation gates stop a bad export before it reaches reporting.</li>
+    <li><b>One orchestrator.</b> Airflow coordinates the full chain — ingestion, the GCP Workflows that run Dataform, the export and the downstream warehouse loads — with retries and alerting.</li>
+    <li><b>Campaign efficiency.</b> Daily Google Ads cost and GA4 conversions joined with bookings at campaign level, so marketing sees cost per booking instead of cost per click.</li>
+    <li><b>Customer behaviour.</b> GA4 event data turned into session, page and funnel tables (landing page, path, device, market, time on page) that helped marketing and product find weak pages and raise time on site.</li>
+    <li><b>Near-real-time signals.</b> Event-driven ingestion for ad and call-tracking data with Pub/Sub and webhooks, containerised with Docker.</li>
+  </ul>
+
+  <h2>Result</h2>
+  <p>Marketing, sales and leadership read from one model instead of reconciling each tool's own numbers — with BigQuery partitioning and clustering keeping the Google Cloud bill predictable.</p>
+
+  <p class="muted small" style="margin-top:32px">Stack: BigQuery · Dataform · GCP Workflows · Pub/Sub · Cloud Storage · GA4 · Google Ads API · Airflow · AWS Redshift · Python · SQL · Docker</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav · Hannover</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>

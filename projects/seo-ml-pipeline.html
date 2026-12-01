@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML-assisted SEO data pipeline — Rahul Yadav</title>
+<meta name="description" content="Case study: organic search data from SEMrush and Google Search Console in BigQuery, modelled with data scientists so ML classifies keywords by search intent; results in Tableau for SEO and content planning.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/seo-ml-pipeline.html">
+<meta property="og:title" content="ML-assisted SEO data pipeline — case study">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="p-seo">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="dot">RY</span>Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <div class="case-hero">
+  <p class="eyebrow">Case study · e-commerce · SEO · machine learning</p>
+  <h1>ML-assisted SEO data pipeline</h1>
+  <p class="lead">The SEO team had a large keyword set and no reliable way to tell which ones signal a real intent to book. I built the pipeline that brings organic search data into BigQuery and shaped it with our data scientists so a machine-learning model can classify every keyword by search intent — and the team can plan content around it.</p>
+  </div>
+
+  <div class="facts">
+    <div class="metric m2"><b>2 sources</b><span>SEMrush and Google Search Console, via their APIs</span></div>
+    <div class="metric m1"><b>ML intent</b><span>every keyword classified by search intent</span></div>
+    <div class="metric m3"><b>Self-serve</b><span>results in Tableau for SEO and marketing</span></div>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 140" role="img" aria-labelledby="s1t">
+      <title id="s1t">SEMrush and Google Search Console data are ingested with Python into BigQuery, modelled into ML-ready tables, classified by a machine-learning intent model built with data scientists, and published to Tableau for the SEO and marketing teams.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="22" width="150" height="38" rx="8"/><text x="85" y="46" text-anchor="middle">SEMrush API</text>
+      <rect class="box" x="10" y="74" width="150" height="38" rx="8"/><text x="85" y="98" text-anchor="middle">Search Console API</text>
+      <path class="arrow" d="M160,41 C176,41 176,62 192,64"/><path class="arrow" d="M160,93 C176,93 176,74 192,72"/>
+      <rect class="box" x="194" y="35" width="140" height="66" rx="8"/><text x="264" y="62" text-anchor="middle">Python ingestion</text><text class="sub" x="264" y="80" text-anchor="middle">scheduled loads</text>
+      <path class="arrow" d="M334,68 H362"/>
+      <rect class="box" x="364" y="35" width="150" height="66" rx="8"/><text x="439" y="62" text-anchor="middle">BigQuery</text><text class="sub" x="439" y="80" text-anchor="middle">ML-ready models</text>
+      <path class="arrow" d="M514,68 H542"/>
+      <rect class="box hl" x="544" y="30" width="170" height="76" rx="8"/><text x="629" y="58" text-anchor="middle">ML classification</text><text class="sub" x="629" y="76" text-anchor="middle">keyword search intent</text><text class="sub" x="629" y="92" text-anchor="middle">with data scientists</text>
+      <path class="arrow" d="M714,68 H742"/>
+      <rect class="box" x="744" y="35" width="146" height="66" rx="8"/><text x="817" y="62" text-anchor="middle">Tableau</text><text class="sub" x="817" y="80" text-anchor="middle">SEO · content planning</text>
+    </svg>
+  </div>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><b>Search data in one place.</b> Organic traffic, rankings and keyword data pulled from SEMrush and Google Search Console into BigQuery on a schedule.</li>
+    <li><b>Models built for machine learning.</b> Tables structured on FAIR principles — findable, accessible, interoperable, reusable — together with the data scientists, so the classification model could be trained and re-run without manual data preparation.</li>
+    <li><b>Intent classification.</b> Each keyword categorised by search intent, so the team can separate research traffic from searches that lead to a booking.</li>
+    <li><b>Performance analysis.</b> With the SEO team: website-performance and customer-retention analysis that links organic search to what visitors do next.</li>
+    <li><b>Self-service results.</b> Classified keywords and performance metrics published in Tableau for SEO and marketing.</li>
+  </ul>
+
+  <h2>Result</h2>
+  <p>The SEO team prioritises content by search intent instead of search volume alone, using one shared, refreshable dataset.</p>
+
+  <p class="muted small" style="margin-top:32px">Stack: Python · SEMrush API · Google Search Console API · BigQuery · SQL · ML classification · Tableau</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav · Hannover</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>
