@@ -46,6 +46,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#experience" class="opt">Experience</a>
+      <a href="#architecture" class="opt">Architecture</a>
       <a href="#skills">Skills</a>
       <a href="#about" class="opt">About</a>
       <a href="#contact">Contact</a>
@@ -63,10 +64,10 @@
           <h1>
             <span class="sr-only">Hi, I'm Rahul. I build data platforms people can trust.</span>
             <span aria-hidden="true">Hi, I'm Rahul.<br>I build
-              <span class="rotator"><span class="grad-text">streaming lakehouses.</span><span class="grad-text">cloud warehouses.</span><span class="grad-text">marketing data platforms.</span><span class="grad-text">AI-ready data.</span></span>
+              <span class="rotator"><span class="grad-text">unified data lakes.</span><span class="grad-text">medallion lakehouses.</span><span class="grad-text">trusted data models.</span><span class="grad-text">marketing data platforms.</span><span class="grad-text">AI-ready data.</span></span>
             </span>
           </h1>
-          <p class="lead">Senior Data Engineer with 10+ years turning messy operational data into numbers that finance, marketing and leadership rely on — on AWS and Google Cloud, from a real-time card-transaction lakehouse in banking to cloud warehouses and AI-assisted analytics in e-commerce.</p>
+          <p class="lead">Senior Data Engineer with 10+ years turning 25+ messy sources into one unified, well-modelled source of truth — data lakes, layered (medallion) models and catalogs on AWS and Google Cloud that finance, marketing and leadership rely on.</p>
           <p class="loc"><span>Germany · open to Hamburg, Berlin and remote</span><span>·</span><span>English fluent · German B1 → B2</span></p>
           <div class="actions">
             <a class="btn primary" href="https://www.linkedin.com/in/ry89" rel="me noopener">LinkedIn</a>
@@ -177,7 +178,16 @@
         </article>
       </div>
 
-      <div class="wide-strip" style="margin-top:20px">
+      <div class="cards three" style="margin-top:20px">
+        <article class="card c-lake reveal">
+          <div class="icon" aria-hidden="true"><svg><use href="#i-db"/></svg></div>
+          <p class="tag">E-commerce · Databricks · lakehouse</p>
+          <h3>Medallion lakehouse on Databricks</h3>
+          <p>Raw, cleaned and curated Delta tables with schema enforcement, evolution and time travel; heavy jobs tuned from their execution plans.</p>
+          <p class="result">Source changes no longer break reports</p>
+          <ul class="chips"><li>Databricks</li><li>Delta Lake</li><li>PySpark</li><li>Spark SQL</li></ul>
+          <a class="more" href="projects/databricks-medallion-lakehouse.html">Case study →</a>
+        </article>
         <article class="card c-ai reveal">
           <div class="icon" aria-hidden="true"><svg><use href="#i-code"/></svg></div>
           <p class="tag">Open-source · personal project <span class="badge">Jan 2027</span></p>
@@ -185,12 +195,50 @@
           <p>A public reference implementation on synthetic travel data: governed, verified metrics, a SQL guard and documentation gate, and plain-language questions through MCP.</p>
           <a class="more" href="projects/ai-governed-warehouse.html">See the plan →</a>
         </article>
-        <div class="now reveal" style="margin:0;flex-direction:column;align-items:flex-start;justify-content:center">
+        <div class="now reveal" style="margin:0;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:20px">
           <b>Currently</b>
           <span>Microsoft DP-700 Fabric Data Engineer — exam Dec 2026</span>
           <span>Building the open-source project above — Jan 2027</span>
           <span>German B1 → B2 by early 2027</span>
         </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head reveal"><h2><span class="kicker">Data architecture</span>From raw sources to one trusted model</h2></div>
+      <p class="muted reveal" style="max-width:760px">The pattern behind most of my work: land everything raw in a lake, refine it in layers, model it around the business, and document it so people — and AI — can find and trust it.</p>
+      <div class="diagram arch-diagram reveal">
+        <svg viewBox="0 0 900 210" role="img" aria-labelledby="archt">
+          <title id="archt">Layered data architecture: 25 plus sources are ingested by batch, streaming or federated reads into a bronze raw data lake, refined into a silver cleaned and conformed layer, modelled into gold marts and data products, and served to BI, AI assistants, CRM and feeds. A catalog and governance layer spans all layers.</title>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+          <rect class="box" x="10" y="20" width="120" height="120" rx="10"/><text x="70" y="62" text-anchor="middle">25+ sources</text><text class="sub" x="70" y="82" text-anchor="middle">bookings · ERP</text><text class="sub" x="70" y="98" text-anchor="middle">CRM · GA4 · Ads</text><text class="sub" x="70" y="114" text-anchor="middle">APIs · files · events</text>
+          <path class="arrow" d="M130,80 H148"/>
+          <rect class="box" x="150" y="40" width="110" height="80" rx="10"/><text x="205" y="66" text-anchor="middle">Ingestion</text><text class="sub" x="205" y="86" text-anchor="middle">batch · streaming</text><text class="sub" x="205" y="102" text-anchor="middle">federated reads</text>
+          <path class="arrow" d="M260,80 H278"/>
+          <rect class="box bz" x="280" y="20" width="135" height="120" rx="10"/><text x="347" y="50" text-anchor="middle">Bronze · raw lake</text><text class="sub" x="347" y="72" text-anchor="middle">S3 / Delta · Parquet</text><text class="sub" x="347" y="88" text-anchor="middle">immutable, partitioned</text><text class="sub" x="347" y="104" text-anchor="middle">by load date</text><text class="sub" x="347" y="120" text-anchor="middle">re-runnable</text>
+          <path class="arrow" d="M415,80 H433"/>
+          <rect class="box sv" x="435" y="20" width="135" height="120" rx="10"/><text x="502" y="50" text-anchor="middle">Silver · conformed</text><text class="sub" x="502" y="72" text-anchor="middle">cleaned, typed, UTC</text><text class="sub" x="502" y="88" text-anchor="middle">deduplicated</text><text class="sub" x="502" y="104" text-anchor="middle">column contracts</text><text class="sub" x="502" y="120" text-anchor="middle">one ID per entity</text>
+          <path class="arrow" d="M570,80 H588"/>
+          <rect class="box gd" x="590" y="20" width="135" height="120" rx="10"/><text x="657" y="50" text-anchor="middle">Gold · marts</text><text class="sub" x="657" y="72" text-anchor="middle">star schemas</text><text class="sub" x="657" y="88" text-anchor="middle">SCD2 history</text><text class="sub" x="657" y="104" text-anchor="middle">governed metrics</text><text class="sub" x="657" y="120" text-anchor="middle">data products</text>
+          <path class="arrow" d="M725,80 H743"/>
+          <rect class="box" x="745" y="20" width="145" height="120" rx="10"/><text x="817" y="62" text-anchor="middle">Consumers</text><text class="sub" x="817" y="82" text-anchor="middle">BI &amp; leadership</text><text class="sub" x="817" y="98" text-anchor="middle">AI assistants (MCP)</text><text class="sub" x="817" y="114" text-anchor="middle">CRM · feeds · ML</text>
+          <rect class="box hl" x="10" y="160" width="880" height="40" rx="10"/><text x="450" y="185" text-anchor="middle">Catalog &amp; governance across every layer: data catalog · lineage · tests · PII separation · access by role</text>
+        </svg>
+      </div>
+
+      <div class="layers">
+        <div class="layer reveal"><span class="ltag bz">Bronze · data lake</span><h3>Land everything, raw</h3>
+          <ul><li>S3 data lake in Parquet, partitioned by load date</li><li>Delta Lake on Databricks: schema enforcement, time travel</li><li>Raw stays raw — re-running a load never changes logic</li><li>Personal data split into restricted areas at landing</li></ul>
+          <p class="used">Used in: <a href="projects/ai-assisted-warehouse.html">AI-assisted warehouse</a>, <a href="projects/databricks-medallion-lakehouse.html">Databricks lakehouse</a></p></div>
+        <div class="layer reveal"><span class="ltag sv">Silver · conformed</span><h3>One shape per business entity</h3>
+          <ul><li>Cleaned, typed, deduplicated, one clock (UTC)</li><li>Written column contracts so every source system produces the same shape</li><li>Identity resolution: one ID per person across systems</li><li>Unified sources: 4 booking systems, CRM, GA4, Ads, ERP</li></ul>
+          <p class="used">Used in: <a href="projects/ai-assisted-warehouse.html">AI-assisted warehouse</a>, <a href="projects/gcp-marketing-data-platform.html">GCP marketing platform</a></p></div>
+        <div class="layer reveal"><span class="ltag gd">Gold · modelling</span><h3>Models the business can read</h3>
+          <ul><li>Dimensional modelling: facts, dimensions, star schemas</li><li>SCD2 snapshots where sources forget history</li><li>Marts per audience: finance, marketing, sales, leadership</li><li>Governed metrics: one definition, verified daily</li></ul>
+          <p class="used">Used in: <a href="projects/customer-360.html">Customer 360</a>, <a href="projects/reliable-warehouse.html">Leadership warehouse</a></p></div>
+        <div class="layer reveal"><span class="ltag gv">Catalog · governance</span><h3>Findable, documented, trusted</h3>
+          <ul><li>AWS Glue Data Catalog for the lake; dbt docs &amp; lineage</li><li>Business data catalog: every table with grain, keys and required filters</li><li>Known pitfalls documented and read before every query — by people and AI</li><li>Tests on every layer; access by role; GDPR by design</li></ul>
+          <p class="used">Used in: <a href="projects/ai-assisted-warehouse.html">AI-assisted warehouse</a>, <a href="projects/ai-governed-warehouse.html">Open-source project</a></p></div>
       </div>
     </section>
 
@@ -217,9 +265,11 @@
     <section id="skills">
       <div class="section-head reveal"><h2><span class="kicker">Toolbox</span>What I work with</h2></div>
       <div class="skills">
-        <div class="skill s1 reveal"><h3><i aria-hidden="true"><svg><use href="#i-bolt"/></svg></i>Lakehouse &amp; streaming</h3><ul class="chips"><li>Databricks</li><li>Delta Lake</li><li>PySpark</li><li>Spark SQL</li><li>Structured Streaming</li><li>Kafka</li></ul></div>
-        <div class="skill s2 reveal"><h3><i aria-hidden="true"><svg><use href="#i-db"/></svg></i>Warehouse &amp; modelling</h3><ul class="chips"><li>dbt</li><li>Dataform</li><li>BigQuery</li><li>Redshift Serverless</li><li>Dimensional modelling</li><li>SCD2</li><li>SQL tuning</li></ul></div>
-        <div class="skill s3 reveal"><h3><i aria-hidden="true"><svg><use href="#i-flow"/></svg></i>Orchestration &amp; ingestion</h3><ul class="chips"><li>Airflow (MWAA)</li><li>GCP Workflows</li><li>Dagster</li><li>Python</li><li>REST APIs</li><li>Pub/Sub</li></ul></div>
+        <div class="skill s5 reveal"><h3><i aria-hidden="true"><svg><use href="#i-db"/></svg></i>Data lake &amp; lakehouse</h3><ul class="chips"><li>S3 data lake</li><li>Parquet</li><li>Delta Lake</li><li>Databricks</li><li>Medallion (bronze · silver · gold)</li><li>Federated query</li></ul></div>
+        <div class="skill s2 reveal"><h3><i aria-hidden="true"><svg><use href="#i-flow"/></svg></i>Data modelling</h3><ul class="chips"><li>Dimensional / star schema</li><li>Conformed dimensions</li><li>Column contracts</li><li>SCD2 snapshots</li><li>Identity resolution</li><li>dbt</li><li>Dataform</li></ul></div>
+        <div class="skill s6 reveal"><h3><i aria-hidden="true"><svg><use href="#i-search"/></svg></i>Catalog &amp; metadata</h3><ul class="chips"><li>AWS Glue Data Catalog</li><li>dbt docs &amp; lineage</li><li>Business data catalog</li><li>KPI dictionary</li><li>Governed metrics</li></ul></div>
+        <div class="skill s1 reveal"><h3><i aria-hidden="true"><svg><use href="#i-bolt"/></svg></i>Processing &amp; streaming</h3><ul class="chips"><li>PySpark</li><li>Spark SQL</li><li>Structured Streaming</li><li>Kafka</li><li>Pub/Sub</li><li>SQL tuning</li></ul></div>
+        <div class="skill s3 reveal"><h3><i aria-hidden="true"><svg><use href="#i-trend"/></svg></i>Warehouses &amp; orchestration</h3><ul class="chips"><li>BigQuery</li><li>Redshift Serverless</li><li>Airflow (MWAA)</li><li>GCP Workflows</li><li>Dagster</li><li>Python</li></ul></div>
         <div class="skill s4 reveal"><h3><i aria-hidden="true"><svg><use href="#i-shield"/></svg></i>Quality &amp; governance</h3><ul class="chips"><li>Reconciliation tests</li><li>Monitoring &amp; alerting</li><li>Lineage</li><li>GDPR</li><li>PII separation</li><li>RBAC</li></ul></div>
         <div class="skill s5 reveal"><h3><i aria-hidden="true"><svg><use href="#i-cloud"/></svg></i>Cloud &amp; DataOps</h3><ul class="chips"><li>AWS S3 · Glue · ECS</li><li>Google Cloud</li><li>GitHub Actions</li><li>Docker</li><li>Terraform / OpenTofu</li><li>Git</li></ul></div>
         <div class="skill s6 reveal"><h3><i aria-hidden="true"><svg><use href="#i-spark"/></svg></i>Marketing data, AI &amp; ML</h3><ul class="chips"><li>GA4</li><li>Google Ads API</li><li>CRM data</li><li>MCP servers</li><li>LLM APIs</li><li>Claude Code</li><li>ML pipelines</li></ul></div>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medallion lakehouse on Databricks — Rahul Yadav</title>
+<meta name="description" content="Case study: a layered raw, cleaned and curated lakehouse on Databricks and Delta Lake with schema enforcement, schema evolution and time travel, and PySpark jobs tuned from their execution plans.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/databricks-medallion-lakehouse.html">
+<meta property="og:title" content="Medallion lakehouse on Databricks — case study">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="p-lake">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="dot">RY</span>Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <div class="case-hero">
+  <p class="eyebrow">Case study · e-commerce · Databricks · Delta Lake</p>
+  <h1>Medallion lakehouse on Databricks</h1>
+  <p class="lead">Two problems kept coming back: a source system changed a column and downstream reports broke, and heavy transformations ran too long for the nightly window. I designed a layered lakehouse on Databricks and Delta Lake — raw, cleaned, curated — so changes are absorbed at the right layer and heavy jobs are tuned from evidence, not guesswork.</p>
+  </div>
+
+  <div class="facts">
+    <div class="metric m4"><b>3 layers</b><span>raw → cleaned → curated Delta tables</span></div>
+    <div class="metric m2"><b>Schema-safe</b><span>enforcement + evolution: source changes no longer break reports</span></div>
+    <div class="metric m1"><b>Time travel</b><span>recovery and audit on every table</span></div>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="diagram arch-diagram">
+    <svg viewBox="0 0 900 160" role="img" aria-labelledby="l1t">
+      <title id="l1t">Extracts and APIs are ingested with Python into a raw Delta layer, refined into a cleaned layer and a curated layer on Databricks with PySpark and Spark SQL, then modelled with dbt for reporting and served to data scientists.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="30" width="130" height="80" rx="10"/><text x="75" y="62" text-anchor="middle">Extracts &amp; APIs</text><text class="sub" x="75" y="82" text-anchor="middle">Python ingestion</text>
+      <path class="arrow" d="M140,70 H168"/>
+      <rect class="box bz" x="170" y="20" width="150" height="100" rx="10"/><text x="245" y="50" text-anchor="middle">Raw</text><text class="sub" x="245" y="72" text-anchor="middle">source-shaped Delta</text><text class="sub" x="245" y="88" text-anchor="middle">never transformed</text><text class="sub" x="245" y="104" text-anchor="middle">replayable</text>
+      <path class="arrow" d="M320,70 H348"/>
+      <rect class="box sv" x="350" y="20" width="150" height="100" rx="10"/><text x="425" y="50" text-anchor="middle">Cleaned</text><text class="sub" x="425" y="72" text-anchor="middle">typed · deduplicated</text><text class="sub" x="425" y="88" text-anchor="middle">schema enforced</text><text class="sub" x="425" y="104" text-anchor="middle">PySpark · Spark SQL</text>
+      <path class="arrow" d="M500,70 H528"/>
+      <rect class="box gd" x="530" y="20" width="150" height="100" rx="10"/><text x="605" y="50" text-anchor="middle">Curated</text><text class="sub" x="605" y="72" text-anchor="middle">business-ready tables</text><text class="sub" x="605" y="88" text-anchor="middle">for models &amp; ML</text><text class="sub" x="605" y="104" text-anchor="middle">time travel</text>
+      <path class="arrow" d="M680,70 H708"/>
+      <rect class="box" x="710" y="30" width="180" height="80" rx="10"/><text x="800" y="62" text-anchor="middle">dbt models · BI · ML</text><text class="sub" x="800" y="82" text-anchor="middle">reporting &amp; data science</text>
+      <rect class="box hl" x="170" y="132" width="510" height="24" rx="8"/><text x="425" y="149" text-anchor="middle">Lineage &amp; reproducibility: Delta time travel · dbt lineage &amp; tests · Git + CI/CD</text>
+    </svg>
+  </div>
+
+  <h2>The layers</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Layer</th><th>What it holds</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ltag bz">Raw</span></td><td>Data exactly as the source sent it, as Delta tables</td><td>Never transform here — it is what makes replay and backfills possible</td></tr>
+      <tr><td><span class="ltag sv">Cleaned</span></td><td>Typed, deduplicated, standardised records</td><td>Schema enforcement rejects bad writes; schema evolution absorbs new columns deliberately</td></tr>
+      <tr><td><span class="ltag gd">Curated</span></td><td>Business-ready tables for dbt models, reporting and data science</td><td>Stable contracts for consumers; time travel for recovery and audit</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What I built</h2>
+  <ul>
+    <li><b>The layered platform.</b> Raw, cleaned and curated Delta tables on Databricks, with transformations in PySpark and Spark SQL.</li>
+    <li><b>Change-proof schemas.</b> Schema enforcement and evolution, so a source adding or changing a column is handled in one place instead of breaking downstream models.</li>
+    <li><b>Performance from evidence.</b> Heavy jobs tuned from their execution plans — partitioning, shuffles, cluster sizing — so they finish well inside the processing window.</li>
+    <li><b>The right engine per stage.</b> Python for extracts and APIs, Spark on Databricks for heavy transformations, dbt on the warehouse for business modelling — matching each stage to the engine that suits it.</li>
+    <li><b>Reproducible and auditable.</b> Delta time travel for recovery and audit, dbt lineage and tests, all code versioned in Git and shipped through CI/CD.</li>
+    <li><b>Data for data science.</b> Curated datasets that data scientists build their models on.</li>
+  </ul>
+
+  <h2>Result</h2>
+  <p>A source changing a column no longer breaks downstream reports, and heavy jobs finish well inside the processing window.</p>
+
+  <p class="muted small" style="margin-top:32px">Stack: Databricks · Delta Lake · PySpark · Spark SQL · Python · dbt · Airflow · Git · GitHub Actions</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>

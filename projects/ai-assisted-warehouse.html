@@ -52,6 +52,21 @@
   </div>
   <p class="caption">Batch by design: nightly loads, a few hourly feeds — idempotent re-runs and one predictable build instead of streaming complexity nobody needed.</p>
 
+  <h2>Data lake, layers &amp; catalog</h2>
+  <p>Twenty-five sources arrive in three ways — Python jobs, existing analytics exports and live federated reads — and end up in one layered model. Each layer has one job and one contract.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Layer</th><th>What it does</th><th>Size</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ltag bz">Bronze · lake</span></td><td>S3 data lake: every source lands as Parquet, partitioned by load date and registered in the AWS Glue Data Catalog. Every column lands as text, so re-running a load never changes business logic. Personal data is split into restricted areas at landing.</td><td>25+ sources</td></tr>
+      <tr><td><span class="ltag sv">Silver · staging</span></td><td>One model per source table: renamed, typed with tolerant casts, converted to UTC, latest version of each record kept.</td><td>316 models</td></tr>
+      <tr><td><span class="ltag sv">Silver · intermediate</span></td><td>Cross-source joins and business rules: written column contracts for five core entities (booking, booking segment, customer, agent, passenger), identity resolution, currency and cancellation logic.</td><td>302 models</td></tr>
+      <tr><td><span class="ltag gd">Gold · marts</span></td><td>Facts, dimensions and rollups per audience — finance, marketing, call centre, web, leadership — each listed in the data catalog.</td><td>227 models</td></tr>
+      <tr><td><span class="ltag gd">History</span></td><td>SCD2 snapshots where sources overwrite or purge their own history; reviewed lookup tables for business rulings.</td><td>11 snapshots · 165 seeds</td></tr>
+      <tr><td><span class="ltag gv">Catalog</span></td><td>Technical catalog (Glue, dbt docs and lineage) plus a business data catalog: every table with its grain, keys and mandatory filters, a KPI dictionary, and hundreds of documented pitfalls that people and AI read before querying.</td><td>every mart listed</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Unified source of truth: four booking systems with different schemas become one booking fact through a positional union of identical contracts — and quotes live in their own fact so they can never be counted as bookings.</p>
+
   <h2>How AI is used — and kept honest</h2>
   <ul>
     <li><b>AI as engineer.</b> Claude Code agents write dbt models, DAGs, tests and documentation in the repository and open pull requests. Hooks block any warehouse query until the agent has read the documentation, and block pushes to main or infrastructure changes. People merge and run every production operation.</li>

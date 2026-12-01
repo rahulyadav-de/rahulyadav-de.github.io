@@ -60,6 +60,15 @@
     <li><b>Privacy by design.</b> Personal data separated at ingestion into restricted tables, role-based access from identity groups, and a GDPR erasure procedure designed into the model.</li>
   </ul>
 
+  <h2>Modelling approach</h2>
+  <ul>
+    <li><b>Layered, like a medallion.</b> Raw data lands untouched in the lake (bronze), is cleaned and conformed in staging and intermediate models (silver), and becomes business-facing marts (gold) — every layer tested, every mart documented.</li>
+    <li><b>Dimensional at the top.</b> Facts at a clearly defined grain, shared dimensions such as customer, product, market and date, and rollups for daily, weekly and monthly reporting.</li>
+    <li><b>Conformed across sources.</b> Each source system maps into the same written contract per business entity, so the warehouse has one booking, one customer and one market — not one per system.</li>
+    <li><b>History where sources forget.</b> SCD2 snapshots keep the past for sources that overwrite or delete it.</li>
+    <li><b>Documented for humans.</b> A data catalog with grain, keys, required filters and KPI definitions, so teams can find the right table and definition without asking the data team.</li>
+  </ul>
+
   <h2>Lessons I'd pass on</h2>
   <ul>
     <li>An alert that has never fired is presumed broken — prove every alert chain with a synthetic failure.</li>
