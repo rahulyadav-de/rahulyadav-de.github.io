@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-assisted cloud data warehouse — Rahul Yadav</title>
+<meta name="description" content="Case study: a code-defined AWS data warehouse built in six months by two engineers with AI coding agents — 25+ sources, 845 dbt models, ~5,400 nightly tests, and analysts asking questions in Claude through a governed MCP server.">
+<link rel="canonical" href="https://rahulyadav-de.github.io/projects/ai-assisted-warehouse.html">
+<meta property="og:title" content="AI-assisted cloud data warehouse — case study">
+<meta property="og:image" content="https://rahulyadav-de.github.io/assets/og.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="p-dwh">
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../"><span class="dot">RY</span>Rahul Yadav</a>
+  <nav class="nav" aria-label="Main"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap case">
+  <a class="back" href="../#projects">← All projects</a>
+  <div class="case-hero">
+  <p class="eyebrow">Case study · e-commerce · 2026 · platform owner</p>
+  <h1>AI-assisted cloud data warehouse</h1>
+  <p class="lead">A legacy ETL tool and an ageing warehouse had to be replaced — with only two engineers. We built a fully code-defined platform on AWS in about six months, with AI coding agents writing most of the code under strict rules, and made AI the way business users ask the warehouse questions. I was the platform owner, one of the two engineers, and led the validation against the old system.</p>
+  </div>
+
+  <div class="facts">
+    <div class="metric m1"><b>25+ sources</b><span>booking systems, ERP, catalogue, marketing, contact centre</span></div>
+    <div class="metric m3"><b>845 models</b><span>dbt: staging → intermediate → marts, ~5,400 tests every night</span></div>
+    <div class="metric m2"><b>84% AI</b><span>of commits co-authored by AI agents — people review and merge</span></div>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 200" role="img" aria-labelledby="d5t">
+      <title id="d5t">Sources reach the platform through three ingestion lanes: Python jobs in Airflow writing Parquet to an S3 lake, existing BigQuery exports copied to the lake, and live federated reads. dbt builds staging, intermediate and mart layers in Redshift Serverless. Consumers are analysts in Claude through an MCP server, a BI tool and data feeds. Everything changes through Git pull requests and CI.</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".55"/></marker></defs>
+      <rect class="box" x="10" y="20" width="150" height="40" rx="8"/><text x="85" y="45" text-anchor="middle">Databases &amp; APIs</text>
+      <rect class="box" x="10" y="70" width="150" height="40" rx="8"/><text x="85" y="95" text-anchor="middle">Analytics exports</text>
+      <rect class="box" x="10" y="120" width="150" height="40" rx="8"/><text x="85" y="145" text-anchor="middle">Live databases</text>
+      <path class="arrow" d="M160,40 H198"/><path class="arrow" d="M160,90 H198"/><path class="arrow" d="M160,140 C220,140 300,140 368,118"/>
+      <rect class="box" x="200" y="20" width="150" height="90" rx="8"/><text x="275" y="48" text-anchor="middle">Airflow (MWAA)</text><text class="sub" x="275" y="68" text-anchor="middle">31 ingestion DAGs</text><text class="sub" x="275" y="86" text-anchor="middle">→ Parquet on S3 + Glue</text><text class="sub" x="275" y="102" text-anchor="middle">empty-load guards</text>
+      <path class="arrow" d="M350,65 H368"/>
+      <rect class="box hl" x="370" y="20" width="190" height="120" rx="8"/><text x="465" y="46" text-anchor="middle">Redshift Serverless</text><text class="sub" x="465" y="68" text-anchor="middle">dbt: staging → intermediate</text><text class="sub" x="465" y="84" text-anchor="middle">→ marts · SCD2 snapshots</text><text class="sub" x="465" y="102" text-anchor="middle">~5,400 tests nightly</text><text class="sub" x="465" y="120" text-anchor="middle">federated reads (no copy)</text>
+      <path class="arrow" d="M560,45 H608"/><path class="arrow" d="M560,85 H608"/><path class="arrow" d="M560,122 H608"/>
+      <rect class="box" x="610" y="22" width="180" height="40" rx="8"/><text x="700" y="47" text-anchor="middle">Analysts in Claude (MCP)</text>
+      <rect class="box" x="610" y="68" width="180" height="34" rx="8"/><text x="700" y="90" text-anchor="middle">Governed metrics</text>
+      <rect class="box" x="610" y="108" width="180" height="34" rx="8"/><text x="700" y="130" text-anchor="middle">BI · feeds · reports</text>
+      <rect class="box" x="10" y="164" width="880" height="30" rx="8"/><text x="450" y="184" text-anchor="middle">Control plane: one Git repo · pull requests only · GitHub Actions slim CI · OpenTofu · Claude Code agents</text>
+    </svg>
+  </div>
+  <p class="caption">Batch by design: nightly loads, a few hourly feeds — idempotent re-runs and one predictable build instead of streaming complexity nobody needed.</p>
+
+  <h2>How AI is used — and kept honest</h2>
+  <ul>
+    <li><b>AI as engineer.</b> Claude Code agents write dbt models, DAGs, tests and documentation in the repository and open pull requests. Hooks block any warehouse query until the agent has read the documentation, and block pushes to main or infrastructure changes. People merge and run every production operation.</li>
+    <li><b>AI as the analyst interface.</b> Business users ask questions in Claude through an MCP server. Every query runs with the signed-in person's own permissions, passes a SQL guard (one read-only statement, row and time limits) and is logged.</li>
+    <li><b>Governed metrics.</b> Numbers that get published come from metrics defined once in YAML, built by code and re-verified against an independent query several times a day. A metric that fails verification cannot be quoted.</li>
+    <li><b>AI as watcher.</b> After a failed night, a headless agent reads the test results, verifies each failure with read-only queries and files a root-cause issue — on green days it stays silent.</li>
+  </ul>
+
+  <h2>The hard parts</h2>
+  <ul>
+    <li><b>Four booking systems, one truth.</b> Written column contracts so every system produces the same shape, mirrored and duplicate bookings removed, and quotes kept strictly separate from bookings — one system had been inflating booking counts by counting quotes.</li>
+    <li><b>One person across all systems.</b> An identity graph links people through shared identifiers — with caps, because shared phone numbers and family e-mails will otherwise fuse unrelated people into one giant cluster.</li>
+    <li><b>Finance numbers that don't move by themselves.</b> The movement ledger is rebuilt from source states, not by comparing snapshots, so a code change can never appear as a business change.</li>
+    <li><b>Proving the new numbers.</b> Validation against the legacy system market by market, turned into reconciliation and conservation tests that run every night.</li>
+  </ul>
+
+  <h2>Lessons I'd pass on</h2>
+  <ul>
+    <li>AI writes and watches; people decide. Verify every production claim an agent makes with your own query — early on, roughly one in nine was wrong.</li>
+    <li>An alert that has never fired is presumed broken. Prove every alert chain with a synthetic failure.</li>
+    <li>A green CI run proves only what it built. Know what it skipped.</li>
+    <li>Documentation is part of the runtime: the list of known ways to get a wrong number is read by people and AI before every query.</li>
+  </ul>
+
+  <p class="muted small" style="margin-top:32px">Stack: AWS (MWAA, S3, Glue, Redshift Serverless, ECS) · Airflow · dbt · Python · SQL · OpenTofu · GitHub Actions · Claude Code · MCP (FastMCP) · SSO</p>
+  <p class="muted small">Company, system names and internal details are left out on purpose.</p>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Rahul Yadav · Hannover</span>
+  <span>No cookies, no tracking · <a href="../privacy.html">Privacy / Datenschutz</a></span>
+</div></footer>
+</body>
+</html>
